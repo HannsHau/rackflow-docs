@@ -15,7 +15,7 @@ RackFlow opens in **editor mode** after sign-in. Use it to build and edit the la
 | Select, move, delete | Yes | No |
 | Linking mode | Yes | No |
 | Link arrows on canvas | Shown | Hidden |
-| Loading units and statistics | No | Yes |
+| Loading units and report charts | No | Yes |
 
 Toggle simulation with the switch in the simulation panel (lower right).
 

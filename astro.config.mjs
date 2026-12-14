@@ -9,6 +9,11 @@ export default defineConfig({
   site: "https://docs.rackflow.app",
   // Makes starlight-links-validator flag links without trailing slash
   trailingSlash: "always",
+  redirects: {
+    // Old statistics tutorial → Reporting layer tutorial (avoid dead bookmarks / inbound links)
+    "/tutorials/setupstatistics/": "/tutorials/setupreporting/",
+    "/tutorials/setupstatistics": "/tutorials/setupreporting/",
+  },
   integrations: [
     starlight({
       title: "RackFlow Docs",

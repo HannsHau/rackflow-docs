@@ -312,6 +312,24 @@
   }
 }
 
+/* Docs tables with icons / side-by-side screenshots: middle-align, no p/img gap */
+.sl-markdown-content table td,
+.sl-markdown-content table th {
+  vertical-align: middle;
+}
+
+.sl-markdown-content table td > p,
+.sl-markdown-content table th > p {
+  margin: 0;
+}
+
+.sl-markdown-content table td img,
+.sl-markdown-content table th img {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0;
+}
+
 .pri-button {
   /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
   background: #7b66ff;

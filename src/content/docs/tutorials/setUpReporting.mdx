@@ -1,0 +1,104 @@
+---
+title: Set up Reporting
+description: Configure inbound and outbound counters and crane util, run a simulation, and read the report charts.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A **report** shows throughput and crane utilization for a simulation run. This tutorial uses the Demo Warehouse: open the Reporting layer, check or adjust measures, run the model, then open the report.
+
+## Preparation
+
+<Steps>
+1. Log in at [RackFlow](https://app.rackflow.app/login).
+2. Open **Demo Warehouse** (or another model with creators, destroyers, conveyors, and [SRMs](/reference/srm/)).
+3. Stay in **editor mode** for the steps below.
+</Steps>
+
+Demo Warehouse already has two rack aisles, connected conveyors, and a preconfigured report. You can keep that setup and go straight to running the simulation, or clear it and rebuild with **Create defaults**.
+
+![Demo Warehouse](../../../assets/images/reporting-demo-warehouse.png)
+
+## Open the Reporting layer
+
+Measures live on the layout as a separate list (counters and crane state), not as toggles on each conveyor’s parameter panel.
+
+<Steps>
+1. Open **Reporting** from the editor navigation (or press **V** to cycle **Layout → Logic → Reporting**).
+2. The layout greys out. Cyan pins mark devices that already have a measure.
+</Steps>
+
+![Open Reporting in the navigation](../../../assets/images/reporting-open-layer.png)
+
+![Reporting layer with pins on the layout](../../../assets/images/reporting-layer.png)
+
+## Configure measures
+
+| Measure | Chart | Typical device |
+| --- | --- | --- |
+|![Counter](../../../assets/images/reporting-counter.png)| Inbound or Outbound (loading-unit arrivals over time) | Normal conveyor for example after a [Creator](/reference/creator/) (inbound) or before a [Destroyer](/reference/destroyer/) (outbound) |
+|![State](../../../assets/images/reporting-state.png)| Utilization Cranes (busy / util timeline) | [SRM](/reference/srm/) |
+
+Select a device, then use the Reporting toolbar:
+
+<table>
+<tr>
+<td width="25%">
+
+![Reporting toolbar](../../../assets/images/reporting-toolbar.png)
+
+</td>
+<td>
+
+- **Create defaults** — only when the report list is empty. Places counters next to creators and destroyers, and state on cranes.
+- **Counter** — add a measure when the selected device supports it.
+- **State** — add a measure when the selected device supports it.
+- **Clear all** — removes every measure after confirmation. Then use **Create defaults** to start again.
+
+</td>
+</tr>
+</table>
+
+Click a pin to rename a series, change Inbound / Outbound, or delete that measure. Undo with **⌘/Ctrl+Z**.
+
+## Run the simulation and open the report
+
+<Steps>
+1. Switch to [Simulation Mode](/tutorials/firstsimulation/#enter-simulation-mode).
+2. Start the run. Let a few minutes of simulation time pass (raise speed if you want charts to fill sooner).
+3. On the simulation panel, click the chart control (**Open report panel**).
+</Steps>
+
+![Simulation panel with report control](../../../assets/images/reporting-simulation-panel.png)
+
+![Report dock](../../../assets/images/reporting-open-report.png)
+
+The default report shows **Inbound**, **Outbound**, and **Utilization Cranes**. Reset starts a **new** run id and a new report dataset. 
+
+### Chart controls
+
+![Chart controls](../../../assets/images/reporting-chart-controls.png)
+
+| Control | Effect |
+| --- | --- |
+| **1 min** / **10 min** / **1 h** | Time bucket width |
+| **Bars** / **Lines** | Chart style |
+| **Consolidate** | Combines series in that segment where supported |
+
+**Auto-refresh** follows the run when you open the report. Turn it off for a frozen snapshot, or refresh once. Expand **Report Details** for run id, model name, seed, and run time.
+
+### Crane util
+
+On **Utilization Cranes**, switch between overall util and **Detail**. Detail splits busy time (movement, empty movement, on/offloading, blocked). Use the checkboxes to hide categories.
+
+![Crane utilization detail](../../../assets/images/reporting-crane-detail.png)
+
+### More space and export
+
+- Open the report in a **second window** from the dock header for a larger view.
+- **PDF** exports a printable report.
+- **Raw data** download is available on the **Pro** plan.
+
+## Congratulations
+
+You opened reporting measures, ran a simulation, and read the report. For a model from scratch, start with [First Storage](/tutorials/firststorage/), then return here before the next run.
