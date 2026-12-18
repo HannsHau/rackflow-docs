@@ -17,7 +17,7 @@
   }
 
   var home = pick('PUBLIC_HOME_URL', 'https://www.rackflow.app');
-  var blog = pick('PUBLIC_BLOG_URL', 'https://rackflow.app/blog');
+  var blog = pick('PUBLIC_BLOG_URL', 'https://blog.rackflow.app/blog');
   var docs = pick('PUBLIC_DOCS_URL', 'https://docs.rackflow.app');
   var app = pick('PUBLIC_WEB_APP_URL', 'https://app.rackflow.app');
 

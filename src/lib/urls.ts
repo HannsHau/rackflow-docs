@@ -32,7 +32,7 @@ export const HOME_URL = appUrl(
 export const BLOG_URL = appUrl(
   import.meta.env.PUBLIC_BLOG_URL,
   'http://localhost:3004/blog',
-  'https://rackflow.app/blog',
+  'https://blog.rackflow.app/blog',
 );
 export const DOCS_URL = appUrl(
   import.meta.env.PUBLIC_DOCS_URL,
